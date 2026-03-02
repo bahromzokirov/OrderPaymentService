@@ -1,0 +1,59 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/OrderPaymentService.Api/Dockerfile
+    container_name: order-payment-service
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Database=Host=order-payment-postgres;Database=order_payment_service;Username=postgres;Password=postgres
+      - ConnectionStrings__Redis=redis:6379
+      - Jwt__Secret=YourSuperSecretKeyThatIsAtLeast32CharactersLong!
+      - Jwt__Issuer=OrderPaymentService
+      - Jwt__Audience=OrderPaymentService
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - order-payment-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: order-payment-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: order_payment_service
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - order-payment-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: order-payment-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - order-payment-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  order-payment-network:
+    driver: bridge
