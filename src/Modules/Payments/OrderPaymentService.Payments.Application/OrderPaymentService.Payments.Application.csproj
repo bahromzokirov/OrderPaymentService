@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.9.0" />
+    <PackageReference Include="MediatR" Version="12.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OrderPaymentService.Payments.Domain\OrderPaymentService.Payments.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Shared\OrderPaymentService.Shared.Abstractions\OrderPaymentService.Shared.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Orders\OrderPaymentService.Orders.Application\OrderPaymentService.Orders.Application.csproj" />
+  </ItemGroup>
+
+</Project>
+

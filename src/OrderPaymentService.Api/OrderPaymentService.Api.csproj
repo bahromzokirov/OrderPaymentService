@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="8.0.0" />
+    <PackageReference Include="EFCore.NamingConventions" Version="8.0.3" />
+    <PackageReference Include="FluentValidation" Version="11.9.0" />
+    <PackageReference Include="MediatR" Version="12.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.4" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modules\Identity\OrderPaymentService.Identity.Api\OrderPaymentService.Identity.Api.csproj" />
+    <ProjectReference Include="..\Modules\Orders\OrderPaymentService.Orders.Api\OrderPaymentService.Orders.Api.csproj" />
+    <ProjectReference Include="..\Modules\Payments\OrderPaymentService.Payments.Api\OrderPaymentService.Payments.Api.csproj" />
+    <ProjectReference Include="..\Shared\OrderPaymentService.Shared.Infrastructure\OrderPaymentService.Shared.Infrastructure.csproj" />
+    <ProjectReference Include="..\Shared\OrderPaymentService.Shared.Kernel\OrderPaymentService.Shared.Kernel.csproj" />
+    <ProjectReference Include="..\Shared\OrderPaymentService.Shared.Migrations\OrderPaymentService.Shared.Migrations.csproj" />
+  </ItemGroup>
+
+</Project>
